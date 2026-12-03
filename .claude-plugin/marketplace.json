@@ -1,0 +1,14 @@
+{
+  "name": "claudebuilder",
+  "owner": {
+    "name": "ClaudeBuilder"
+  },
+  "plugins": [
+    {
+      "name": "claudebuilder",
+      "source": "./plugin",
+      "description": "Design, read, check and fix Minecraft builds, player skins and animated Custom Player Models. Every build, skin and model can be read as text (floor plans, facades, pixel maps, silhouettes) with physics, build-rule and walk-through checks.",
+      "version": "1.2.0"
+    }
+  ]
+}

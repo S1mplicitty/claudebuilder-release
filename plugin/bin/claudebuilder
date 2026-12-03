@@ -1,0 +1,4 @@
+#!/bin/sh
+# ClaudeBuilder command line from the plugin's bundled wheel (needs uv: https://docs.astral.sh/uv/)
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec uvx --from "$DIR/dist/claudebuilder-1.2.0-py3-none-any.whl" claudebuilder "$@"

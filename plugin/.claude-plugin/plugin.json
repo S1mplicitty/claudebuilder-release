@@ -1,0 +1,28 @@
+{
+  "name": "claudebuilder",
+  "version": "1.2.0",
+  "description": "Design, read, check and fix Minecraft builds, player skins and animated Custom Player Models. Every build, skin and model can be read as text (floor plans, facades, pixel maps, silhouettes) with physics, build-rule and walk-through checks.",
+  "author": {
+    "name": "ClaudeBuilder"
+  },
+  "homepage": "https://github.com/S1mplicitty/claudebuilder-release",
+  "repository": "https://github.com/S1mplicitty/claudebuilder-release",
+  "keywords": [
+    "minecraft",
+    "schematic",
+    "skins",
+    "custom player models",
+    "mcp"
+  ],
+  "mcpServers": {
+    "claudebuilder": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${CLAUDE_PLUGIN_ROOT}/dist/claudebuilder-1.2.0-py3-none-any.whl",
+        "claudebuilder",
+        "stdio"
+      ]
+    }
+  }
+}
