@@ -1,0 +1,42 @@
+name: Release
+# Publishes a GitHub release for the version in plugin/.claude-plugin/plugin.json: a Linux archive of every package
+# plus the single files and checksums. Runs on every push to main and does nothing when that release exists.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver=$(jq -r .version plugin/.claude-plugin/plugin.json)
+          tag="v$ver"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "release $tag exists"; exit 0; fi
+          sha256sum -c SHA256SUMS
+          name="claudebuilder-$ver"
+          mkdir -p out
+          tar --exclude=.git --exclude=.github --exclude=out --transform "s,^\.,$name," -czf "out/$name-linux.tar.gz" .
+          cp claudebuilder-*.mcpb skills/*.zip plugin/dist/*.whl SHA256SUMS out/
+          if ls mod/*.jar >/dev/null 2>&1; then cp mod/*.jar out/; fi
+          (cd out && sha256sum "$name-linux.tar.gz" >> SHA256SUMS)
+          {
+            echo "ClaudeBuilder $ver: Minecraft builds, skins and Custom Player Models that Claude reads as text, checks and fixes."
+            echo
+            echo "- **$name-linux.tar.gz**: everything in one archive (plugin and marketplace, Desktop bundle, skills, wheel, mod)."
+            echo "- **claudebuilder-$ver.mcpb**: Claude Desktop bundle."
+            echo "- **minecraft-*.zip**: the skills for claude.ai (Settings > Capabilities > Skills)."
+            echo "- **claudebuilder-$ver-py3-none-any.whl**: the claudebuilder command line and MCP server."
+            echo "- **claudebuilder-scout-*.jar**: the Scout mod (Fabric), when included."
+            echo "- **SHA256SUMS**: check downloads with \`sha256sum -c SHA256SUMS\`."
+            echo
+            echo "Claude Code: \`/plugin marketplace add ${GITHUB_REPOSITORY}\` then \`/plugin install claudebuilder@claudebuilder\` (needs uv)."
+          } > notes.md
+          gh release create "$tag" out/* --target "$GITHUB_SHA" --title "ClaudeBuilder $ver" --notes-file notes.md

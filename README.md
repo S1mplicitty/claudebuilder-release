@@ -9,7 +9,7 @@ checks before showing you.
 - Optional real-game checks on your own machine: physics in a real server, settling a build onto real
   generated terrain, and in-game screenshots.
 
-Version 1.2.0.
+Version 1.3.0.
 
 ## Install
 
@@ -23,33 +23,54 @@ dependencies on first run).
 /plugin install claudebuilder@claudebuilder
 ```
 
-This adds the MCP tools, the ClaudeBuilder skill (how to plan, read, critique and fix) and a `claudebuilder`
-command for shell use.
+This adds:
+
+- the MCP server (it starts with the core tools to save context; Claude turns on the rest with `tools_enable`),
+  with a local viewer on 127.0.0.1 so every result has a link;
+- three skills: `minecraft-builds`, `minecraft-skins`, `minecraft-models`;
+- commands `/claudebuilder:build`, `/claudebuilder:review`, `/claudebuilder:skin`, `/claudebuilder:model`,
+  `/claudebuilder:doctor`;
+- the `build-critic` agent, an independent reviewer;
+- hooks: a uv check at session start, and a reminder to fix rule-check findings an edit introduced;
+- a `claudebuilder` command for shell use.
 
 ### Claude Desktop
 
-Download `claudebuilder-1.2.0.mcpb` from this repository and open it (or drag it onto Settings >
-Extensions). Claude Desktop installs the dependencies with uv.
+Download `claudebuilder-1.3.0.mcpb` from this repository and open it (or drag it onto Settings >
+Extensions). Claude Desktop installs the dependencies with uv. Its settings take an optional Minecraft server
+jar for real-game checks, the viewer port, the tool set and a hosted viewer URL.
 
-### claude.ai (skill only)
+### claude.ai (skills)
 
-Upload `claudebuilder-skill-1.2.0.zip` in Settings > Capabilities > Skills. With code execution on, Claude
-installs the bundled wheel (`pip install wheel/claudebuilder-1.2.0-py3-none-any.whl`) and uses the `claudebuilder` command line.
+Upload any of `skills/minecraft-builds-1.3.0.zip`, `skills/minecraft-skins-1.3.0.zip` and
+`skills/minecraft-models-1.3.0.zip` in Settings > Capabilities > Skills. With code execution on, Claude
+installs the bundled wheel with only what the file commands need
+(`pip install --no-deps wheel/claudebuilder-1.3.0-py3-none-any.whl numpy scipy pillow`) and uses the `claudebuilder` command line.
 
 ### Any MCP client
 
 ```
-uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.2.0-py3-none-any.whl claudebuilder stdio
+uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.3.0-py3-none-any.whl claudebuilder stdio
 ```
 
 ### Command line
 
 ```
-uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.2.0-py3-none-any.whl claudebuilder understand my_build.schem
+uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.3.0-py3-none-any.whl claudebuilder understand my_build.schem
 ```
 
-Commands: `understand`, `check`, `render`, `skin understand`, `model understand`, `simulate`, `site`
-(`claudebuilder --help` for details).
+Commands: `understand`, `check`, `create`, `edit`, `ops`, `rules`, `render`, `skin understand`,
+`model understand`, `simulate`, `site`, `doctor` (`claudebuilder --help` for details). `claudebuilder doctor`
+checks uv, Java, the server jar and the viewer port and says what to install.
+
+## Scout mod
+
+`mod/claudebuilder-scout-*.jar` (Fabric) sends builds from your world to Claude with their surroundings, shows
+what Claude highlights, previews skins, and places builds Claude sends you (`/cb place`, needs cheats or op).
+
+## Checking downloads
+
+`sha256sum -c SHA256SUMS` checks every file. Releases are published from this repository's Actions workflow.
 
 ## Real-game checks
 

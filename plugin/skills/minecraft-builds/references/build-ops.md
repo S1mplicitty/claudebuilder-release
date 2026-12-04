@@ -1,4 +1,4 @@
-# Build operations (build_create / build_edit)
+# Build operations (build_create / build_edit / claudebuilder create|edit)
 
 Operations (coordinates x=east, y=up, z=south; boxes are inclusive; block ids like "stone_bricks",
 "oak_stairs[facing=east,half=bottom]", "air"):

@@ -1,4 +1,7 @@
 #!/bin/sh
-# ClaudeBuilder command line from the plugin's bundled wheel (needs uv: https://docs.astral.sh/uv/)
+# ClaudeBuilder command line from the plugin's bundled wheel (needs uv: https://docs.astral.sh/uv/).
+# The newest wheel in dist/ is used, so an upgrade is a file swap.
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
-exec uvx --from "$DIR/dist/claudebuilder-1.2.0-py3-none-any.whl" claudebuilder "$@"
+WHL=$(ls "$DIR"/dist/claudebuilder-*.whl 2>/dev/null | sort | tail -n 1)
+if [ -z "$WHL" ]; then echo "claudebuilder: no wheel in $DIR/dist" >&2; exit 2; fi
+exec uvx --from "$WHL" claudebuilder "$@"

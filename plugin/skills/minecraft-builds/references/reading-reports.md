@@ -43,22 +43,15 @@ All coordinates are absolute: x grows east, y grows up, z grows south. They are 
   `half_missing` (door or bed half), `fluid_spills`, `floating`, `symmetry`, `repetition`, `few_materials`,
   `no_stairs_or_slabs`, `no_weathering`, `box_footprint`, `unreachable_room`.
 
+## realgame
+
+Present once `build_site_check` or `build_simulate` ran (or `claudebuilder understand FILE --realgame report.json`):
+what the real game changed (`vanished`, `replaced`, `reshaped`, `spread` with examples), the site and terrain, what
+the player walk could not reach, and screenshot paths. `stale: true` means the build changed after that run.
+
 ## build_edit result
 
 `changes` says what the edit did: `added`, `removed`, `replaced` (another block), `reshaped` (same block, new
 state such as a stair corner or a fence connection), `where` (bounds of all changes), the top block
 transitions, and `rule_checks.introduced` / `rule_checks.resolved`. If an edit changed far more than you meant,
 or introduced a finding, undo or fix it at once.
-
-## skin_understand
-
-`front` and `back` are 16x32 pictures (14x32 for slim arms) with the overlay drawn over the base. Rows 0-7 are
-the head, 8-19 the body and arms, 20-31 the legs. On the front view the player's right arm and leg are on your
-left. Letters map to colours in `legend` (hex and a colour name); `.` is transparent. `parts` gives each body
-part's main colours and how much of it is covered by the 3D overlay (hat, jacket, sleeves, pants).
-
-## cpm_understand
-
-`silhouette.front` and `silhouette.side` draw the standing model, one letter per part (`legend`), nearest
-surface on top; one character is `cell_px` pixels (16 px = 1 block). `parts` lists every box with its size in
-blocks and the vanilla body part it hangs from. Hidden vanilla parts are named in the summary.

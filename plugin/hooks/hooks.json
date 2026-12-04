@@ -1,0 +1,20 @@
+{
+  "description": "ClaudeBuilder: check for uv and warm the server at session start; after build_create/build_edit, make sure new rule-check findings get fixed",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"", "timeout": 30 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*claudebuilder.*__build_(edit|create)",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/bin/claudebuilder\" hook post-edit", "timeout": 60 }
+        ]
+      }
+    ]
+  }
+}
