@@ -36,6 +36,10 @@ All coordinates are absolute: x grows east, y grows up, z grows south. They are 
   wall (a flat, unshaded wall), the base course and roof band.
 - **entrances**: every door's lower half, its facing, `leads_outside` (one side is reachable without doors) and
   `reachable`.
+- **elements**: the named parts (from op ids, components and tag ops; `e12` for ops without an id) with role,
+  room, storey (`storey_guessed` when untagged), type, phase, block count and bounds. **tree** groups them as
+  building > storey > room. **notes**, **annotations**, **requirements** (passed / failed and which fail) and
+  **open_issues** follow when the build has them. `root` limits the whole report to one selector's part.
 - **materials**: block families with shares and their facade letter. **colour**: hue families, the scheme they
   form (monochromatic, analogous, complementary, mixed) and the lightness spread.
 - **issues**: the rule checks. Errors break the game or the user's rules; warnings are worth fixing. Common
@@ -55,3 +59,23 @@ the player walk could not reach, and screenshot paths. `stale: true` means the b
 state such as a stair corner or a fence connection), `where` (bounds of all changes), the top block
 transitions, and `rule_checks.introduced` / `rule_checks.resolved`. If an edit changed far more than you meant,
 or introduced a finding, undo or fix it at once.
+
+## build_edit changes.elements
+
+Per element, in words: `added table (furniture, hall): 9 blocks, 3x1x3 at [1, 1, 1]`, `changed walls (wall):
+materials spruce_planks -> birch_planks`, `removed e14 (...)`, size and position changes, tag changes. Read it
+after every edit: an element you did not mean to touch showing up here is the first sign of a wrong selector.
+
+## build_handover
+
+`ready` plus a checklist of pass / warn / fail lines with a `fix` for anything not passing, and `gdmc_evidence`:
+for adaptability, functionality, narrative and aesthetics the numbers that bear on each (reachable share, beds,
+light, storage, story notes, phases, weathered share, distinct blocks, rule findings). Score the categories
+yourself from the evidence and the renders; the numbers are evidence, not targets.
+
+## build_look
+
+`sheet` four corners; `cutaway` each storey from above with everything over eye height removed; `xray` the outer
+skin peeled off (hidden rooms, stairs and sealed voids show); `section` a cut at x or z; `elements` each part in
+its own colour with a legend (check that the parts are what you think they are); `highlight` one selector;
+`order` the build version by version.

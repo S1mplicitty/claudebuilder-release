@@ -1,6 +1,6 @@
 {
   "name": "claudebuilder",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Design, read, check and fix Minecraft builds, player skins and animated Custom Player Models. Every build, skin and model can be read as text (floor plans, facades, pixel maps, silhouettes) with physics, build-rule and walk-through checks.",
   "author": {
     "name": "ClaudeBuilder"
@@ -20,7 +20,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "${CLAUDE_PLUGIN_ROOT}/dist/claudebuilder-1.3.0-py3-none-any.whl",
+        "${CLAUDE_PLUGIN_ROOT}/dist/claudebuilder-1.4.0-py3-none-any.whl",
         "claudebuilder",
         "stdio"
       ],

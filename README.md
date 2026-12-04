@@ -9,7 +9,7 @@ checks before showing you.
 - Optional real-game checks on your own machine: physics in a real server, settling a build onto real
   generated terrain, and in-game screenshots.
 
-Version 1.3.0.
+Version 1.4.0.
 
 ## Install
 
@@ -36,27 +36,27 @@ This adds:
 
 ### Claude Desktop
 
-Download `claudebuilder-1.3.0.mcpb` from this repository and open it (or drag it onto Settings >
+Download `claudebuilder-1.4.0.mcpb` from this repository and open it (or drag it onto Settings >
 Extensions). Claude Desktop installs the dependencies with uv. Its settings take an optional Minecraft server
 jar for real-game checks, the viewer port, the tool set and a hosted viewer URL.
 
 ### claude.ai (skills)
 
-Upload any of `skills/minecraft-builds-1.3.0.zip`, `skills/minecraft-skins-1.3.0.zip` and
-`skills/minecraft-models-1.3.0.zip` in Settings > Capabilities > Skills. With code execution on, Claude
+Upload any of `skills/minecraft-builds-1.4.0.zip`, `skills/minecraft-skins-1.4.0.zip` and
+`skills/minecraft-models-1.4.0.zip` in Settings > Capabilities > Skills. With code execution on, Claude
 installs the bundled wheel with only what the file commands need
-(`pip install --no-deps wheel/claudebuilder-1.3.0-py3-none-any.whl numpy scipy pillow`) and uses the `claudebuilder` command line.
+(`pip install --no-deps wheel/claudebuilder-1.4.0-py3-none-any.whl numpy scipy pillow`) and uses the `claudebuilder` command line.
 
 ### Any MCP client
 
 ```
-uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.3.0-py3-none-any.whl claudebuilder stdio
+uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.4.0-py3-none-any.whl claudebuilder stdio
 ```
 
 ### Command line
 
 ```
-uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.3.0-py3-none-any.whl claudebuilder understand my_build.schem
+uvx --from https://github.com/S1mplicitty/claudebuilder-release/raw/main/plugin/dist/claudebuilder-1.4.0-py3-none-any.whl claudebuilder understand my_build.schem
 ```
 
 Commands: `understand`, `check`, `create`, `edit`, `ops`, `rules`, `render`, `skin understand`,
