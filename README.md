@@ -67,6 +67,8 @@ checks uv, Java, the server jar and the viewer port and says what to install.
 
 `mod/claudebuilder-scout-*.jar` (Fabric) sends builds from your world to Claude with their surroundings, shows
 what Claude highlights, previews skins, and places builds Claude sends you (`/cb place`, needs cheats or op).
+Version 0.3.0 is for Minecraft 1.21.1 with Fabric Loader 0.16.5+ and Fabric API; put the jar in `.minecraft/mods`.
+It also floats a build's notes and open issues as text labels in the world.
 
 ## Checking downloads
 
