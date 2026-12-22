@@ -26,10 +26,21 @@ jobs:
           tar --exclude=.git --exclude=.github --exclude=out --transform "s,^\.,$name," -czf "out/$name-linux.tar.gz" .
           cp claudebuilder-*.mcpb skills/*.zip plugin/dist/*.whl SHA256SUMS out/
           if ls mod/*.jar >/dev/null 2>&1; then cp mod/*.jar out/; fi
-          (cd out && sha256sum "$name-linux.tar.gz" >> SHA256SUMS)
+          cp server-plugin/*.jar out/
+          kit="ClaudeBuilder-Studio-$ver"
+          mkdir "$RUNNER_TEMP/$kit"
+          cp studio/* plugin/dist/*.whl plugin/dist/cpm-validator.jar claudebuilder-*.mcpb "$RUNNER_TEMP/$kit/"
+          (cd "$RUNNER_TEMP" && zip -q -r "$GITHUB_WORKSPACE/out/$kit.zip" "$kit")
+          (cd out && sha256sum -- * | grep -v ' SHA256SUMS$' > "$RUNNER_TEMP/sums" && mv "$RUNNER_TEMP/sums" SHA256SUMS)
           {
             echo "ClaudeBuilder $ver: Minecraft builds, skins and Custom Player Models that Claude reads as text, checks and fixes."
             echo
+            cat NOTES.md
+            echo
+            echo "## Files"
+            echo
+            echo "- **$kit.zip**: the studio with an installer for Windows, macOS and Linux. Start here."
+            echo "- **ClaudeBuilder-Server-*.jar**: the plugin for Paper servers with WorldEdit (the studio hands it out too)."
             echo "- **$name-linux.tar.gz**: everything in one archive (plugin and marketplace, Desktop bundle, skills, wheel, mod)."
             echo "- **claudebuilder-$ver.mcpb**: Claude Desktop bundle."
             echo "- **minecraft-*.zip**: the skills for claude.ai (Settings > Capabilities > Skills)."

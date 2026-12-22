@@ -1,6 +1,9 @@
-e230f9b685a9af4a723642e5f080400d005fc293eb9affa034945c288f5f3d1b  claudebuilder-1.4.0.mcpb
-426896a3448d933c17e3fd79cbe98ff8b82fec1d5fafac2b317a7e714c7d12ca  plugin/dist/claudebuilder-1.4.0-py3-none-any.whl
-07fa7d5b4581db0ed8ec9b3802e574205e1e8092692dccd854b4fcc0a39a0175  skills/minecraft-builds-1.4.0.zip
-5bc1751358c474ff84fd6e6fcf0b89bdd242a4b8a5b458e3abba75690e664638  skills/minecraft-models-1.4.0.zip
-d167417d1775c76fe65b6c367a1d39380dbf2a952901ce369aea1a8cab12a272  skills/minecraft-skins-1.4.0.zip
+f9d811f8d48bb66f743e25fe7bc84e9acccedf757765690d7cb89ebb6a1a1649  claudebuilder-1.10.0.mcpb
 c74ed5ef7f134e67875d09e78bd04cf676c0b6b358f6a76ffe8a50dd191a0797  mod/claudebuilder-scout-0.3.0.jar
+b07b16a194cc64f0b072255833cd0c107c96f8ace242b600de16e124622dc140  plugin/dist/claudebuilder-1.10.0-py3-none-any.whl
+82d1545857a5118219f02b9f81c02a98b9ea68347b29b527786163a30c44d97b  plugin/dist/cpm-validator.jar
+096890f08249adda43acb2ebcd7fa00ccfffbaaf46faf249e65f6044f99a698f  server-plugin/ClaudeBuilder-Server-1.0.0.jar
+cfb6876bb758d02160b47768b06ad6c6cd620326c6ebaade1b2932a4f1ea043c  skills/minecraft-builds-1.10.0.zip
+254c3152f83b42c741529c9831f124a3f2a284c566d553fceb89195c1e7df992  skills/minecraft-models-1.10.0.zip
+d7634fe873ed6ac6f9688b9a8907785866da60e2f3d23354ef64128e95b93465  skills/minecraft-resource-packs-1.10.0.zip
+fb3479284c6f4d9aa36b10afacc738ff93d61d876878cf79513a58f87e1e550c  skills/minecraft-skins-1.10.0.zip

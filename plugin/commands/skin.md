@@ -4,4 +4,4 @@ argument-hint: <description, e.g. "a lighthouse keeper with a yellow raincoat">
 ---
 Make a Minecraft skin: $ARGUMENTS
 
-Use the minecraft-skins skill: `skin_from_text`, then `skin_understand`; check the face, each part against the description and the overlay share; fix with `skin_edit`; read again; `skin_export` when it matches.
+Use the minecraft-skins skill: `design_brief` (kind skin), `skin_library`, `skin_generate`, then `design_check`: open every picture and answer it; fix the weakest thing with `skin_edit` and look again until it says `finished: true`; then `skin_export`.
