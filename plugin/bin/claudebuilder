@@ -4,4 +4,5 @@
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 WHL=$(ls "$DIR"/dist/claudebuilder-*.whl 2>/dev/null | sort | tail -n 1)
 if [ -z "$WHL" ]; then echo "claudebuilder: no wheel in $DIR/dist" >&2; exit 2; fi
+[ -f "$DIR/dist/cpm-validator.jar" ] && export CLAUDEBUILDER_CPM_VALIDATOR="${CLAUDEBUILDER_CPM_VALIDATOR:-$DIR/dist/cpm-validator.jar}"
 exec uvx --from "$WHL" claudebuilder "$@"

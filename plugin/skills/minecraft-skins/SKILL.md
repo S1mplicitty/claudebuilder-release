@@ -5,25 +5,30 @@ description: Make, read and fix Minecraft player skins with ClaudeBuilder, worki
 
 # Minecraft skins with ClaudeBuilder
 
-A skin is 64x64 pixels you cannot look at directly; `skin_understand` gives you the whole player from the front
-and the back as letters, one per colour, with a legend that names each colour.
+Two senses: `design_check` and `skin_render` give large pictures of the figure, `skin_understand` gives the whole player
+from the front and the back as letters, one per colour, with a legend that names each colour.
 
 ## Run it
 
-- MCP tools `skin_*` (if missing: `tools_enable(["skin"])`).
-- Without MCP: `claudebuilder skin understand skin.png` (`--json` for everything).
+- MCP tools `skin_*` (one that is not listed still runs with `tool_run(name, arguments)`).
+- Without MCP: `claudebuilder skin understand skin.png` (`--json` for everything), `claudebuilder judge skin.png`.
 
 ## The loop
 
-1. **Describe** the character in a sentence: who, what they wear, two or three colours that carry it.
-2. **Make it:** `skin_from_text` with the description, or `skin_generate` with a SkinSpec (resource
-   `skin://reference` explains the fields).
-3. **Understand it:** `skin_understand`. `references/reading-reports.md` explains the maps.
-4. **Check:** the face (rows 0-7, eyes on rows 3-4, symmetric enough to read as a face), each part's main
-   colours against the description, the overlay share (hat, jacket, sleeves, pants), contrast between the head
-   and the body, and that the back is not a copy of the front.
-5. **Fix pixels** with `skin_edit` ops addressed as `part.face` with face-local x right, y down
-   (`skin_get` with `faces` shows one face exactly). Read again after each round.
+`generation_rules(kind="skins")` returns the user's rules, if there are any, and `way_of_working`. In short:
+
+1. **Brief.** `design_brief(kind="skin")`: who, what they wear, two or three colours that carry the figure, one wish per
+   thing the user asked for.
+2. **Make it.** `skin_generate` with a SkinSpec: `skin_library` lists the clothes, hair and accessories (coats, robes,
+   armour, aprons, hats, beards ...), resource `skin://reference` the fields. `skin_from_text` is a quick start for plain
+   descriptions: `request.not_read` names the wishes it left out, and it declines what it knows nothing of.
+3. **Big shapes first:** the silhouette of the overlay (hood, hat, hem), the three main colour areas, light against dark
+   between head and body. Then folds, seams, trim, wear.
+4. **Look.** `design_check(ref)`: open every picture and answer it. Check the face (rows 0-7, eyes on rows 3-4), that
+   the back is not a copy of the front, and that the figure is readable from ten blocks away.
+5. **Repair the weakest thing** with `skin_edit` ops addressed as `part.face` with face-local x right, y down
+   (`skin_get` with `faces` shows one face exactly). `design_compare(a="sk_x@1", b="sk_x@2")` shows two versions side by
+   side. Repeat until `design_check` says `finished: true`.
 6. **Export** with `skin_export`; `skin_preview_in_game` shows it in Minecraft when the Scout mod is connected.
 
 ## Worked example (real output)

@@ -4,4 +4,4 @@ argument-hint: <prompt, e.g. "a centaur with a braided tail"> [skin ref]
 ---
 Make a Custom Player Model: $ARGUMENTS
 
-Use the minecraft-models skill: `cpm_catalog`, `cpm_generate_model` with the prompt (and the skin ref if one was given), then `cpm_understand`; check proportions, attachment and animations against the prompt; fix with `cpm_refine_model` / `cpm_add_animation` and read again.
+Use the minecraft-models skill: `design_brief` (kind model), `cpm_catalog`, `cpm_generate_model` with a spec (and the skin ref if one was given), then `design_check`: open every picture and answer it; fix proportions, attachment and animations with `cpm_refine_model` / `cpm_add_animation` and look again until it says `finished: true`.
